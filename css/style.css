@@ -1,0 +1,342 @@
+/* =========================
+   1. VARIABLES GLOBALES
+   ========================= */
+:root {
+    --navy: #0d1b2a;
+    --navy-light: #16283d;
+    --gold: #c9a44c;
+    --gold-light: #e8cf8a;
+    --paper: #efe6d2;
+    --paper-dark: #e2d5b8;
+    --ink: #2a2118;
+    --red: #a3271f;
+
+    --font-body: Arial, sans-serif;
+    --font-document: "Courier New", monospace;
+    --font-title: Georgia, serif;
+
+    --radius: 8px;
+    --shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================
+   2. RESET CSS
+   ========================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* =========================
+    3. STRUCTURE GÉNÉRALE
+   ========================= */
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 40px 16px;
+    font-family: var(--font-body);
+    color: var(--paper);
+    background: radial-gradient(
+        ellipse at top,
+        #1d3350 0%,
+        var(--navy) 60%,
+        #070f18 100%
+    );
+
+    overflow-x: hidden;
+}
+
+/* =========================
+   4. DOSSIER CONFIDENTIEL  
+   ========================= */
+
+.folder {
+    position: relative;
+    padding: 32px 26px;
+    background: linear-gradient(
+        160deg,
+        var(--paper),
+        var(--paper-dark)
+    );
+
+    color: var(--ink);
+    border-radius: 4px 14px 6px 6px;
+
+    box-shadow: var(--shadow);
+}
+
+.folder::before {
+    content: "";
+    position: absolute;
+
+    top: -18px;
+    left: 22px;
+
+    width: 120px;
+    height: 22px;
+
+    background: var(--paper);
+    border-radius: 8px 8px 0 0;
+}
+
+.reference {
+    font-family: var(--font-document);
+    font-size: 12px;
+    letter-spacing: 1px;
+    opacity: 0.75;
+}
+
+.stamp {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+
+    margin: 20px 0 0 auto;
+    padding: 6px 10px;
+
+    border: 3px solid var(--red);
+    border-radius: 4px;
+
+    color: var(--red);
+
+    font-family: var(--font-document);
+    font-size: clamp(12px, 4vw, 18px);
+    letter-spacing: 2px;
+
+    transform: rotate(-8deg);
+}
+
+.folder h1 {
+    margin: 16px 0;
+
+    font-family: var(--font-document);
+    font-size: clamp(24px, 7vw, 32px);
+    line-height: 1.1;
+    letter-spacing: 2px;
+}
+
+.sender {
+    display: grid;
+    gap: 6px;
+
+    font-family: var(--font-document);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.seal-line {
+    margin: 26px 0;
+
+    border-top: 1px dashed rgba(42, 33, 24, 0.4);
+}
+
+.hint {
+    font-family: var(--font-document);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+
+    margin-top: 26px;
+    padding: 15px;
+
+    background: var(--navy);
+    color: var(--gold-light);
+
+    border: none;
+    border-radius: var(--radius);
+
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    box-shadow: 0 6px 18px rgba(13, 27, 42, 0.3);
+}
+
+/* =========================
+    5. ÉCRAN DE CHARGEMENT
+   ========================= */
+
+.decode {
+    text-align: center;
+    font-family: var(--font-document);
+    color: var(--gold-light);
+}
+
+.decode p {
+    font-size: 15px;
+    letter-spacing: 1px;
+    min-height: 22px;
+}
+
+.progress-bar {
+    height: 4px;
+    max-width: 260px;
+    margin: 22px auto 0;
+    background: rgba(201, 164, 76, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--gold);
+}
+
+/* =========================
+   6. INVITATION
+   ========================= */
+.invitation {
+    padding: 36px 24px 30px;
+    text-align: center;
+    background: color(13, 27, 42, 0.65);
+    border: 1px solid rgba(201, 164, 76, 0.45);
+    box-shadow: var(--shadow);
+}
+
+.kicker {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+.invitation h2 {
+    margin: 16px 0 10px;
+    font-family: var(--font-title);
+    font-size: clamp(34px, 10vw, 48px);
+    line-height: 1.05;
+    color: var(--gold-light);
+}
+
+.subtitle {
+    font-family: var(--font-title);
+    font-size: 19px;
+    font-style: italic;
+}
+
+.divider {
+    width: 60px;
+    height: 1px;
+    margin: 24px auto;
+    background: var(--gold);
+}
+
+.event-details {
+    display: grid;
+    gap: 18px;
+    text-align: left;
+}
+
+.event-detail dt {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+.event-detail dd {
+    margin-top: 5px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.closing {
+    margin-top: 28px;
+    font-family: var(--font-title);
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.signature {
+    margin-top: 18px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+.replay {
+    margin-top: 22px;
+    padding: 10px;
+    background: none;
+    border: none;
+    color: var(--paper);
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+/* =========================
+   7. COMPTE À REBOURS
+   ========================= */
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+
+    margin-top: 28px;
+}
+
+.countdown-item {
+    padding: 10px 4px;
+
+    border: 1px solid rgba(201, 164, 76, 0.35);
+    border-radius: var(--radius);
+}
+
+.countdown-item span {
+    display: block;
+
+    font-family: var(--font-title);
+    font-size: 28px;
+    font-weight: 700;
+
+    color: var(--gold-light);
+}
+
+.countdown-item small {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* =========================
+   8. PETITS ÉCRANS
+   ========================= */
+
+@media (max-width: 360px) {
+    .folder,
+    .invitation {
+        padding: 28px 18px;
+    }
+
+    .countdown {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
