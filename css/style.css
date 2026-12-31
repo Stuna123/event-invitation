@@ -176,6 +176,12 @@ body {
     box-shadow: 0 6px 18px rgba(13, 27, 42, 0.3);
 }
 
+.stage {
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+}
+
 /* =========================
     5. ÉCRAN DE CHARGEMENT
    ========================= */
@@ -324,6 +330,20 @@ body {
     font-size: 10px;
     letter-spacing: 1px;
     text-transform: uppercase;
+}
+
+.countdown-status {
+    margin-top: 24px;
+
+    color: var(--gold);
+
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.countdown-status + .countdown {
+    margin-top: 12px;
 }
 
 /* =========================
