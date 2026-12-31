@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description"
+              content="Invitation numérique interactive à un événement.">
+        <meta name="robots" content="noindex, nofollow">
+
+        <title>Save the Date | Event Invitation</title>
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/animation.css">
+
+        <script type="module" src="js/main.js"></script>
+    </head>
+
+    <body>
+        <main class="stage">
+            <!-- ÉCRAN 1 : DOSSIER CONFIDENTIEL -->
+            <section id="folder-screen" aria-labelledby="folder-title">
+
+                <div class="folder">
+
+                    <p class="reference" id="invitation-reference">
+                        RÉF. : DGC/2027/N°001
+                    </p>
+
+                    <span class="stamp">CONFIDENTIEL</span>
+
+                    <h1 id="folder-title">
+                        DOSSIER<br>
+                        SPÉCIAL
+                    </h1>
+
+                    <div class="sender">
+                        <p>Émetteur : Direction Générale de Contrôle</p>
+                        <p>Destinataire : <span id="guest-name">Invité</span></p>
+                    </div>
+
+                    <div class="seal-line" aria-hidden="true"></div>
+
+                    <p class="hint">
+                        Ce dossier vous a été transmis personnellement.
+                        Ouvrez-le pour découvrir votre invitation.
+                    </p>
+
+                    <button type="button" class="btn" id="open-button">
+                        OUVRIR LE DOSSIER
+                    </button>
+
+                </div>
+            </section>
+
+            <!-- ÉCRAN 2 : TRANSITION -->
+            <section id="loading-screen" hidden>
+
+                <div class="decode">
+
+                    <p id="loading-message" role="status">
+                        Ouverture du dossier…
+                    </p>
+
+                    <div class="progress-bar" aria-hidden="true">
+                        <span></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ÉCRAN 3 : INVITATION -->
+            <section id="invitation-screen"
+                    aria-labelledby="event-title"
+                    hidden>
+
+                <article class="invitation">
+
+                    <header class="invitation-header">
+
+                        <p class="kicker">Save the date</p>
+
+                        <h2 id="event-title">Échange de vœux</h2>
+
+                        <p class="subtitle">
+                            Direction Générale de Contrôle
+                        </p>
+
+                    </header>
+
+                    <div class="divider" aria-hidden="true"></div>
+
+                    <dl class="event-details">
+
+                        <div class="event-detail">
+                            <dt>📅 Date</dt>
+                            <dd id="event-date">À préciser</dd>
+                        </div>
+
+                        <div class="event-detail">
+                            <dt>🕒 Heure</dt>
+                            <dd id="event-time">À préciser</dd>
+                        </div>
+
+                        <div class="event-detail">
+                            <dt>📍 Lieu</dt>
+                            <dd id="event-location">À préciser</dd>
+                        </div>
+
+                        <div class="event-detail">
+                            <dt>✨ Tenue</dt>
+                            <dd id="event-dress-code">Tenue de fête</dd>
+                        </div>
+
+                    </dl>
+
+                    <!-- COMPTE À REBOURS -->
+                    <div class="countdown" id="countdown"
+                        aria-label="Compte à rebours avant l'événement">
+
+                        <div class="countdown-item">
+                            <span id="days">--</span>
+                            <small>Jours</small>
+                        </div>
+
+                        <div class="countdown-item">
+                            <span id="hours">--</span>
+                            <small>Heures</small>
+                        </div>
+
+                        <div class="countdown-item">
+                            <span id="minutes">--</span>
+                            <small>Min</small>
+                        </div>
+
+                        <div class="countdown-item">
+                            <span id="seconds">--</span>
+                            <small>Sec</small>
+                        </div>
+
+                    </div>
+
+                    <footer class="invitation-footer">
+
+                        <p class="closing">
+                            Une nouvelle année se prépare.<br>
+                            Nous comptons sur votre présence.
+                        </p>
+
+                        <p class="signature">DGC · BCC</p>
+
+                        <button type="button" class="replay" id="replay-button">
+                            Revoir le dossier
+                        </button>
+
+                    </footer>
+                </article>
+
+            </section>
+        </main>
+
+        <noscript>
+            Veuillez activer JavaScript pour consulter cette invitation interactive.
+        </noscript>
+    </body>
+</html>
