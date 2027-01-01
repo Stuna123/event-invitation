@@ -347,6 +347,119 @@ body {
 }
 
 /* =========================
+   QR CODE SECTION
+   ========================= */
+
+.qr-section {
+    margin-top: 28px;
+    padding-top: 24px;
+
+    border-top: 1px solid rgba(201, 164, 76, 0.3);
+}
+
+.qr-section h3 {
+    font-family: var(--font-title);
+    font-size: 22px;
+    color: var(--gold-light);
+}
+
+.qr-description {
+    margin: 10px 0 18px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.qr-code {
+    display: grid;
+    place-items: center;
+
+    width: max-content;
+    max-width: 100%;
+
+    margin: 0 auto 16px;
+    padding: 24px;
+
+    background: #ffffff;
+    border-radius: var(--radius);
+}
+
+.qr-code img,
+.qr-code canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.qr-link {
+    color: var(--gold-light);
+
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+/* =========================
+   RSVP SECTION
+   ========================= */
+
+.rsvp-section {
+    margin-top: 28px;
+    padding-top: 24px;
+
+    border-top: 1px solid rgba(201, 164, 76, 0.3);
+}
+
+.rsvp-section h3 {
+    font-family: var(--font-title);
+    font-size: 22px;
+
+    color: var(--gold-light);
+}
+
+.rsvp-description {
+    margin: 12px 0 18px;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.rsvp-actions {
+    display: grid;
+    gap: 10px;
+}
+
+.rsvp-btn {
+    width: 100%;
+    padding: 14px 10px;
+
+    background: var(--navy-light);
+    color: var(--gold-light);
+
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rsvp-btn:hover {
+    background: rgba(201, 164, 76, 0.15);
+}
+
+.rsvp-btn[aria-pressed="true"] {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.rsvp-message {
+    margin-top: 16px;
+
+    color: var(--gold-light);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================
    8. PETITS ÉCRANS
    ========================= */
 

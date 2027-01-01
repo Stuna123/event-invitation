@@ -1,23 +1,24 @@
+
 /* =========================
    1. IMPORTS
    ========================= */
-import { startCountdown } from "./countdown.js";
+
 import { EVENT } from "./config.js";
+import { startCountdown } from "./countdown.js";
+import { getGuestFromUrl } from "./guests.js";
+import { renderQrCode } from "./qrcode.js";
+import { initRsvp } from "./rsvp.js";
 
 /* =========================
    2. DOM ELEMENTS
    ========================= */
 
 const folderScreen = document.getElementById("folder-screen");
-const loadingScreen = document.getElementById("loading-screen");
 const invitationScreen = document.getElementById("invitation-screen");
-
-const folder = folderScreen.querySelector(".folder");
 
 const openButton = document.getElementById("open-button");
 const replayButton = document.getElementById("replay-button");
 
-const loadingMessage = document.getElementById("loading-message");
 const invitationTitle = document.getElementById("event-title");
 
 let stopCountdown = () => {};
@@ -46,12 +47,38 @@ function renderEvent() {
 }
 
 /* =========================
-   4. SCREEN MANAGEMENT
+   4. GUEST PERSONALIZATION
+   ========================= */
+
+function renderGuest(guest) {
+    const guestName = document.getElementById("guest-name");
+
+    const invitationGuest =
+        document.getElementById("invitation-guest");
+
+    if (!guest) {
+        guestName.textContent = "Invité";
+
+        invitationGuest.textContent = "Cher invité";
+
+        return;
+    }
+
+    guestName.textContent = guest.name;
+
+    invitationGuest.textContent =
+        `Invitation personnelle — ${guest.name}`;
+
+    document.getElementById("invitation-reference").textContent =
+        `RÉF. : ${guest.reference}`;
+}
+
+/* =========================
+   5. SCREEN MANAGEMENT
    ========================= */
 
 const screens = [
     folderScreen,
-    loadingScreen,
     invitationScreen
 ];
 
@@ -62,14 +89,8 @@ function showScreen(activeScreen) {
 }
 
 /* =========================
-   5. UTILITIES
+   6. UTILITIES
    ========================= */
-
-function wait(ms) {
-    return new Promise((resolve) => {
-        setTimeout(resolve, ms);
-    });
-}
 
 function prefersReducedMotion() {
     return window.matchMedia(
@@ -78,37 +99,11 @@ function prefersReducedMotion() {
 }
 
 /* =========================
-   6. OPEN INVITATION
+   7. OPEN INVITATION
    ========================= */
 
-async function openInvitation() {
+function openInvitation() {
     openButton.disabled = true;
-
-    const reducedMotion = prefersReducedMotion();
-
-    if (!reducedMotion) {
-        folder.classList.add("is-leaving");
-
-        await wait(500);
-    }
-
-    loadingMessage.textContent = "Ouverture du dossier…";
-
-    showScreen(loadingScreen);
-
-    if (!reducedMotion) {
-        await wait(800);
-
-        loadingMessage.textContent =
-            "Déchiffrement du contenu…";
-
-        await wait(800);
-
-        loadingMessage.textContent =
-            "Presque prêt…";
-
-        await wait(800);
-    }
 
     showScreen(invitationScreen);
 
@@ -121,13 +116,13 @@ async function openInvitation() {
 
     invitationTitle.focus();
 
-    if (!reducedMotion) {
+    if (!prefersReducedMotion()) {
         createConfetti();
     }
 }
 
 /* =========================
-   7. CONFETTI
+   8. CONFETTI
    ========================= */
 
 function createConfetti() {
@@ -147,7 +142,8 @@ function createConfetti() {
 
         spark.setAttribute("aria-hidden", "true");
 
-        spark.style.left = `${Math.random() * 100}vw`;
+        spark.style.left =
+            `${Math.random() * 100}vw`;
 
         spark.style.backgroundColor =
             colors[i % colors.length];
@@ -169,16 +165,15 @@ function createConfetti() {
 }
 
 /* =========================
-   8. REPLAY INVITATION
+   9. REPLAY INVITATION
    ========================= */
 
 function replayInvitation() {
     stopCountdown();
+
     document.querySelectorAll(".spark").forEach((spark) => {
         spark.remove();
     });
-
-    folder.classList.remove("is-leaving");
 
     openButton.disabled = false;
 
@@ -188,19 +183,35 @@ function replayInvitation() {
 }
 
 /* =========================
-   9. INITIALIZATION
+   10. INITIALIZATION
    ========================= */
 
 function init() {
     renderEvent();
 
+    const guest = getGuestFromUrl(
+        window.location.search
+    );
+
+    renderGuest(guest);
+
+    renderQrCode(guest);
+
+    initRsvp();
+
     invitationTitle.tabIndex = -1;
 
     showScreen(folderScreen);
 
-    openButton.addEventListener("click", openInvitation);
+    openButton.addEventListener(
+        "click",
+        openInvitation
+    );
 
-    replayButton.addEventListener("click", replayInvitation);
+    replayButton.addEventListener(
+        "click",
+        replayInvitation
+    );
 }
 
 init();

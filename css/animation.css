@@ -1,0 +1,196 @@
+/* =========================
+   1. ANIMATIONS DU DOSSIER
+   ========================= */
+
+.folder {
+    animation: arrive 0.8s ease-out both;
+}
+
+.stamp {
+    animation: stamp-in 0.5s 0.7s ease-out both;
+}
+
+.btn {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+    animation: pulse 2s 1.5s 2;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    cursor: default;
+    animation: none;
+}
+
+.folder.is-leaving {
+    animation: exit 0.5s ease-in both;
+}
+
+/* =========================
+   2. ANIMATION DU CHARGEMENT
+   ========================= */
+
+.progress-bar span {
+    animation: loading 2.4s ease forwards;
+}
+
+/* =========================
+   3. RÉVÉLATION
+   ========================= */
+
+.invitation > * {
+    animation: rise 0.7s ease-out both;
+}
+
+.invitation-header {
+    animation-delay: 0.1s;
+}
+
+.invitation .divider {
+    animation-delay: 0.3s;
+}
+
+.event-details {
+    animation-delay: 0.5s;
+}
+
+.countdown {
+    animation-delay: 0.7s;
+}
+
+.invitation-footer {
+    animation-delay: 0.9s;
+}
+
+/* =========================
+   4. CONFETTIS
+   ========================= */
+
+.spark {
+    position: fixed;
+    top: -15px;
+    z-index: 10;
+
+    width: 6px;
+    height: 10px;
+
+    background: var(--gold);
+    border-radius: 1px;
+
+    pointer-events: none;
+
+    animation: fall 4s linear forwards;
+}
+
+/* =========================
+   5. KEYFRAMES
+   ========================= */
+
+@keyframes arrive {
+    from {
+        opacity: 0;
+        transform: translateY(35px) rotate(-3deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+@keyframes stamp-in {
+    from {
+        opacity: 0;
+        transform: rotate(-8deg) scale(2);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(-8deg) scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        box-shadow: 0 6px 18px rgba(13, 27, 42, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 0 6px rgba(201, 164, 76, 0.35);
+    }
+}
+
+@keyframes loading {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(0) rotate(0);
+    }
+
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+@keyframes exit {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.92) rotate(2deg);
+    }
+}
+
+/* =========================
+   6. ACCESSIBILITÉ
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .progress-bar span {
+        width: 100%;
+    }
+
+    .spark {
+        display: none;
+    }
+}

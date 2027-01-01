@@ -12,6 +12,9 @@
         <link rel="stylesheet" href="css/style.css">
         <link rel="stylesheet" href="css/animation.css">
 
+        <script src="assets/vendor/qrcode.min.js"></script>
+
+        <script type="module" src="js/main.js"></script>        
         <script type="module" src="js/main.js"></script>
     </head>
 
@@ -25,8 +28,6 @@
                     <p class="reference" id="invitation-reference">
                         RÉF. : DGC/2027/N°001
                     </p>
-
-                    <span class="stamp">CONFIDENTIEL</span>
 
                     <h1 id="folder-title">
                         DOSSIER<br>
@@ -82,6 +83,10 @@
 
                         <p class="subtitle">
                             Direction Générale de Contrôle
+                        </p>
+
+                        <p class="guest-personalization" id="invitation-guest">
+                            Cher invité
                         </p>
 
                     </header>
@@ -142,6 +147,74 @@
                         </div>
 
                     </div>
+
+                    <!-- QR CODE -->
+                    <section class="qr-section" aria-labelledby="qr-title">
+
+                        <h3 id="qr-title">Partager l'invitation</h3>
+
+                        <p class="qr-description">
+                            Scannez ce QR code pour ouvrir l'invitation.
+                        </p>
+
+                        <div id="qr-code" class="qr-code"
+                            aria-hidden="true"></div>
+
+                        <p id="qr-status" role="status" hidden></p>
+
+                        <a id="qr-link" class="qr-link">
+                            Lien de l'invitation
+                        </a>
+
+                    </section>
+
+                    <!-- RSVP -->
+                    <section class="rsvp-section" aria-labelledby="rsvp-title">
+
+                        <h3 id="rsvp-title">
+                            Confirmation de présence
+                        </h3>
+
+                        <p class="rsvp-description">
+                            Nous serions honorés de votre présence.
+                        </p>
+
+                        <div class="rsvp-actions"
+                            role="group"
+                            aria-label="Votre réponse">
+
+                            <button type="button"
+                                    class="rsvp-btn"
+                                    data-rsvp="yes"
+                                    aria-pressed="false">
+                                Je confirme ma présence
+                            </button>
+
+                            <button type="button"
+                                    class="rsvp-btn"
+                                    data-rsvp="no"
+                                    aria-pressed="false">
+                                Je ne pourrai pas venir
+                            </button>
+
+                            <button type="button"
+                                    class="rsvp-btn"
+                                    data-rsvp="later"
+                                    aria-pressed="false">
+                                Je répondrai plus tard
+                            </button>
+
+                        </div>
+
+                        <p id="rsvp-message"
+                        class="rsvp-message"
+                        role="status"></p>
+
+                        <p class="demo-label">
+                            Démonstration : aucune réponse n'est transmise.
+                        </p>
+
+                    </section>
 
                     <footer class="invitation-footer">
 
